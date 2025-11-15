@@ -1,0 +1,44 @@
+<div
+    style="width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; flex-direction: column;">
+    <mat-card class="artist-card" style="margin: 16px; padding: 16px;">
+        <form [formGroup]="form">
+
+            <mat-form-field style="width: 100%;">
+                <input matInput placeholder="Entrez votre courriel" formControlName="registerEmail" type="email" />
+                <mat-error *ngIf="form.get('registerEmail')?.hasError('email')">
+                    L'adress courriel n'est pas valide
+                </mat-error>
+                <mat-error *ngIf="form.get('registerEmail')?.hasError('required')">
+                    Votre courriel est <strong> requis</strong>
+                </mat-error>
+            </mat-form-field>
+
+            <mat-form-field style="width: 100%;">
+                <input matInput placeholder="Entrez un mot de passe" formControlName="registerPassword"
+                    name="registerPassword" type="password" />
+                <mat-error *ngIf="form.get('registerPassword')?.hasError('required')">
+                    Un mot de passe est <strong> requis</strong>
+                </mat-error>
+                <mat-error *ngIf="form.get('registerPassword')?.hasError('minlength')">
+                    Le mot de passe doit avoir au moins 8 caractères
+                </mat-error>
+            </mat-form-field>
+
+            <mat-form-field style="width: 100%;">
+                <input matInput placeholder="Confirmez le mot de passe" formControlName="registerPasswordConfirm"
+                    name="registerPasswordConfirm" type="password" />
+
+                <mat-error *ngIf="form.get('registerPasswordConfirm')?.hasError('required')">
+                    Un mot de passe est <strong> requis</strong>
+                </mat-error>
+            </mat-form-field>
+            <mat-error
+                *ngIf="form.hasError('passwordMatch') && (form.get('registerPasswordConfirm')?.touched || form.get('registerPassword')?.touched)">
+                Les mots de passe ne correspondent pas.
+            </mat-error>
+            <button (click)="register()" mat-raised-button color="primary" [disabled]="!form.valid">Enregistrer</button>
+
+        </form>
+
+    </mat-card>
+</div>

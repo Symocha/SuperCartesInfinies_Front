@@ -1,0 +1,49 @@
+.cardlist {
+    background-color: rgba(13, 196, 196, 0);
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 10px;
+}
+
+.card {
+    display: block;
+    margin: 10px;
+}
+.triage {
+    margin: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.column {
+    width: 200px;
+    padding: 5px;
+    border-radius: 5px;
+    background-color: rgb(78, 78, 78);
+    display: flex;
+    flex-direction: column;
+}
+.column:hover {
+    background-color: rgb(109, 109, 109);
+    .label {
+        color: rgb(243, 243, 243);
+    }
+    .select {
+        background-color: rgb(109, 109, 109);
+    }
+}
+.label{
+    margin-left: 5px;
+    font-size: 11px;
+    color: rgb(163, 163, 163);
+}
+
+.select {
+    height: 25px;
+    color: rgb(243, 243, 243);
+    font-weight: 500;
+    background-color: rgb(78, 78, 78);
+    border-radius: 3px;
+    border: 0;
+}

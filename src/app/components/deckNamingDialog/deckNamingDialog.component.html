@@ -1,0 +1,11 @@
+<mat-dialog-content>
+    <p *ngIf="deckId==0">Nom du nouveau deck</p><p *ngIf="deckId!=0">Nouveau nom du deck</p>
+    <mat-form-field style="width: 100%;">
+        <input matInput type="text" [(ngModel)]="name">
+    </mat-form-field>
+    <div style="display: flex;">
+        <button mat-button (click)="createDeck()" *ngIf="deckId==0">Créer</button>
+        <button mat-button (click)="renameDeck()" *ngIf="deckId!=0">Renommer</button>
+        <button mat-button (click)="dialogRef.close()">Annuler</button>
+    </div>
+</mat-dialog-content>

@@ -1,0 +1,14 @@
+<mat-dialog-content>
+<H1>Disponible</H1>
+<div class="cardlist">
+        <app-card class="card" [card]="card" [show]="'front'" *ngFor="let card of cards" (click)="addCard(card)"></app-card>
+</div>
+<H1>Sélectionée</H1>
+<div class="cardlist">
+    <app-card class="card" [card]="card" [show]="'front'" *ngFor="let card of selected" (click)="removeCard(card)"></app-card>
+</div>
+<div style="display: flex;">
+    <button mat-button (click)="addCards()">Ajouter</button>
+    <button mat-button (click)="dialogRef.close()">Annuler</button>
+</div>
+</mat-dialog-content>

@@ -1,0 +1,12 @@
+.menu{
+    background-color: rgba(127, 255, 212, 0);
+    cursor: pointer;
+}
+
+button{
+margin-left: 10px;
+margin-right: 10px;
+padding-left: 20px;
+padding-right: 20px;
+}
+

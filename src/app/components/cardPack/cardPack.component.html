@@ -1,0 +1,18 @@
+@if (show=='front') {
+<mat-card class="infinite-card">
+  <mat-card-header>
+    <div mat-card-avatar class="infinite-card-mana-cost">
+      {{cardPack?.price}} <i class="fas fa-gem"></i>
+    </div>
+    <mat-card-title>{{cardPack?.name}}</mat-card-title>
+  </mat-card-header>
+  <mat-card-content class="infinite-card-content" style="background-image: url({{cardPack?.imageURL}});">
+    <button class="button" mat-button (click)="buy()" style="margin:auto">Acheter</button>
+  </mat-card-content>
+</mat-card>
+}
+
+@if (show=='back') {
+<mat-card class="infinite-card" style="background-image: url({{beautifulBackUrl}});">
+</mat-card>
+}

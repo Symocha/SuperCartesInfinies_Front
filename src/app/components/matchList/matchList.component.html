@@ -1,0 +1,12 @@
+<div class="container">
+  <h1>Match List</h1>
+
+  <div *ngFor="let match of matchList" class="match-card">
+    <h2>Match #{{match.id}}</h2>
+    <div class="player-info">
+      <h3>{{ match.playerDataA.player.name}}</h3>
+      <h3>{{ match.playerDataB.player.name}}</h3>
+    </div>
+    <button mat-button (click)="spectate(match.id)">Spectate</button>
+  </div>
+</div>

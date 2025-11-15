@@ -1,0 +1,23 @@
+<div class="triage">
+  <label for="sort">Trier</label>
+  <div class="column">
+    <label class="label" for="sort">Champ</label>
+    <select class="select" id="sort" (change)="onSortChange($event)">
+      <option value="attack">Attaque</option>
+      <option value="health">Points de vie</option>
+      <option value="cost">Coût</option>
+    </select>
+  </div>
+
+  <div class="column">
+    <label class="label" for="order">Ordre</label>
+    <select class="select" id="order" (change)="onOrderChange($event)">
+      <option value="dsc">Décroissant</option>
+      <option value="asc">Croissant</option>
+    </select>
+  </div>
+</div>
+
+<div class="cardlist">
+  <app-card class="card" *ngFor="let item of list" [card]="item" [show]="'front'"></app-card>
+</div>

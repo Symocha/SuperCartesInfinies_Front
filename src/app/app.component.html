@@ -1,0 +1,29 @@
+@if (matchService.match == null) {
+  <mat-toolbar style="display: flex;"  >
+    <a routerLink="/"><mat-icon style="margin-right: 8px">class</mat-icon><span>Super Cartes Infinies</span></a>
+    
+    @if (isLogged()) {
+      <button mat-button routerLink="/inventory">Mes cartes</button>
+    <button mat-button routerLink="/decks">Mes decks</button>
+    <button mat-button routerLink="/shop">Magasin</button>
+    <button mat-button routerLink="/stats">Statistiques</button>
+    <button mat-button (click)="joinMatch()">Joindre une partie</button>
+  <button mat-button routerLink="/matchs">Parties</button>
+    <span style="flex: 1 1 auto;"></span>
+    
+    <mat-chip style="margin-right: 20px;">
+      Elo:{{getElo()}}
+    </mat-chip>
+    <mat-chip style="margin-right: 20px;">
+      {{getMoney()}} $
+    </mat-chip>
+      <mat-chip style="margin-right: 20px;">
+        {{getUsername()}}
+      </mat-chip>
+    }
+    @if (isLogged()) {
+      <button mat-raised-button color="warn" (click)="logout()">Se déconnecter</button>
+    }
+  </mat-toolbar>
+}
+<router-outlet></router-outlet>

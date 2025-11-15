@@ -1,0 +1,20 @@
+<div class="top">
+    <span class="title">Mes decks</span>
+    <button mat-button class="newButton" (click)="createDeck()">+</button>
+</div>
+        <div class="deckList">
+          <div *ngFor="let deck of deckList">
+            <span class="deckName">{{deck.name}}</span>
+            <span class="current" *ngIf="deck.current"> Courant </span>
+              <button mat-button *ngIf="!deck.current" (click)="makeCurrent(deck.id)">Activer</button>
+              <button mat-button (click)="addCards(deck.id)">Ajouter des cartes</button>
+              <button mat-button (click)="renameDeck(deck.id)">Renommer</button>
+              <button mat-button (click)="deleteDeck(deck.id)" *ngIf="!deck.current">Supprimer</button>
+              <div class="cardlist">
+                <div class="card" *ngFor="let card of deck.cards">
+                    <app-card [card]="card" [show]="'front'"></app-card>
+                    <button mat-button (click)="removeCardFromDeck(deck.id, card.id)">Retirer</button>
+                </div>
+              </div>
+            </div>
+        </div>

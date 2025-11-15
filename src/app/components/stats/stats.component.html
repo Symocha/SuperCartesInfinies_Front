@@ -1,0 +1,34 @@
+<div class="stats">
+  <div class="column">
+    <label class="label" for="sort">Choisissez un Deck</label>
+    <select class="select" id="sort" (change)="onSortChange($event)">
+      <option value="cartes" selected>Toutes les cartes</option>
+      <option *ngFor="let d of DeckStats; let i = index" value="{{i}}">{{d.deckname}}</option>
+    </select>
+  </div>
+</div>
+  <div class="stats" *ngIf="DeckStats.length > 0 && CardsStats !== null">
+    <div class="column">
+      <label class="label">Nombre de Victoires</label>
+      <p class="value">{{ToutesLesCartes ? CardsStats.nbVictory : DeckStats[this.statsOfIndex].nbVictory}}</p>
+    </div>
+    <div class="column">
+      <label class="label">Nombre de Défaites</label>
+      <p class="value">{{ToutesLesCartes ? CardsStats.nbDefeat : DeckStats[this.statsOfIndex].nbDefeat}}</p>
+    </div>
+  </div>
+  <div *ngIf="DeckStats.length === 0 || CardsStats === null">
+    <p>Veuillez patienter...</p>
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  </div>
+
+<div class="container">
+  <div class="row">
+    <div class="colonne" id="Cout">
+    </div>
+    <div class="colonne" id="Rarete">
+    </div>
+  </div>
+  <div class="full-space" id="AttDef">
+  </div>
+</div>

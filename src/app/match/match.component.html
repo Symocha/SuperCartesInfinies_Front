@@ -1,0 +1,45 @@
+<div class="board" style="height: 100%;background-image: url('/assets/nouveauBoard.png'); background-size: cover;">
+  <div style="height: 45%;">
+    <h1 style="position: absolute;">Adversaire</h1>
+    @if (matchService.adversaryData) {
+    <div>
+      <app-battlefield [cards]="matchService.adversaryData.battleField"></app-battlefield>
+      <app-enemyhand [cards]="matchService.adversaryData.hand"></app-enemyhand>
+    </div>
+    }
+  </div>
+  <div style="height: 45%;">
+    <h1 style="position: absolute;">Mon jeu</h1>
+    @if (matchService.playerData) {
+    <div>
+      <app-battlefield [cards]="matchService.playerData.battleField"></app-battlefield>
+    </div>
+    }
+
+  </div>
+</div>
+@if (matchService.playerData) {
+<div>
+  <app-playerhand [cards]="matchService.playerData.hand"></app-playerhand>
+  <button mat-raised-button [disabled]="!matchService.isCurrentPlayerTurn" class="endturn" color="accent"
+    style="margin-right: 20px;" (click)="endTurn()">Terminer</button>
+  <button mat-raised-button class="surrender" color="warn" style="margin-right: 20px;"
+    (click)="surrender()">Abandonner</button>
+
+  <app-health [enemy]="true" [maxhealth]="20" [health]="matchService.adversaryData!.health"
+    [mana]="matchService.adversaryData!.mana" [playername]="matchService.adversaryData!.playerName"></app-health>
+  <app-health [maxhealth]="20" [health]="matchService.playerData!.health" [mana]="matchService.playerData!.mana"
+    [playername]="matchService.playerData!.playerName"></app-health>
+</div>
+}
+<div class="chat-container">
+  <app-chat></app-chat>
+</div>
+<div class="end" *ngIf="isMatchCompleted()">
+  <p *ngIf="isVictory()" class="endtext">Victoire!</p>
+  <p *ngIf="!isVictory()" class="endtext">Défaite!</p>
+  <p class="endtext">Vous avez gagné {{ matchService.receivedMoney }} $</p>
+        <p *ngIf="isVictory()"class="endtext">Vous avez gagné {{ matchService.Elo }} Elo</p>
+        <p *ngIf="!isVictory()"class="endtext">Vous avez perdu {{ matchService.Elo }} Elo</p>
+  <button mat-raised-button style="margin-right: 20px;" (click)="endMatch()">Quitter</button>
+</div>

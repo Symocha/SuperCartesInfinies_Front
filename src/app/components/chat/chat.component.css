@@ -1,0 +1,55 @@
+.chat-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    color: black;
+    /* <-- Ensures all text inside is black */
+}
+
+.chat-messages {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    padding: 5px;
+    margin-bottom: 10px;
+    max-height: 650px;
+}
+
+/* Stick player list and input at the bottom */
+.bottom-controls {
+    margin-top: auto;
+    /* pushes it to the bottom */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+.chat-message {
+    margin-bottom: 5px;
+}
+
+.player-list {
+    list-style-type: none;
+    padding-left: 0;
+    margin-bottom: 10px;
+}
+
+.player-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.chat-input {
+    display: flex;
+    gap: 5px;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 5px;
+}

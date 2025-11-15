@@ -1,0 +1,26 @@
+<div class="chat-wrapper">
+  <h3>Chat</h3>
+  <button *ngIf="!joined" (click)="getMsg()">rejoindre</button>
+  <!-- Scrollable Comment Section -->
+  <div class="chat-messages">
+    <div *ngFor="let comment of comments" class="chat-message">
+      <strong>{{comment.username}}</strong> {{comment.message}}
+    </div>
+  </div>
+
+  <!-- Connected Players -->
+  <h4>Connected Players</h4>
+  <ul class="player-list">
+    <li *ngFor="let player of connectedPlayers">
+      {{ player.name }}
+      <button (click)="mutePlayer(player)">Mute</button>
+      <button (click)="banPlayer(player)">Ban</button>
+    </li>
+  </ul>
+
+  <!-- Message Input -->
+  <div class="chat-input">
+    <input [(ngModel)]="newMessage" placeholder="Type your message..." (keyup.enter)="sendMessage()" />
+    <button (click)="sendMessage()">Send</button>
+  </div>
+</div>

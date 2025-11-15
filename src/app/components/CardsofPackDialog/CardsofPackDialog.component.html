@@ -1,0 +1,18 @@
+<ng-container *ngIf="cardlist.length != 0; else errorTemplate">
+    <h1 mat-dialog-title>Cartes gagnées</h1>
+    <mat-dialog-content>
+      <div class="cardlist">
+        <app-card class="card" *ngFor="let card of cardlist" [card]="card" [show]="'front'"></app-card>
+      </div>
+      <button mat-button (click)="cancel()" style="margin:auto">Annuler</button>
+    </mat-dialog-content>
+</ng-container>
+<ng-template #errorTemplate>
+    <h1 mat-dialog-title>Erreur</h1>
+    <mat-dialog-content>
+      <p>Pas suffisamment d'argent</p>
+      <button mat-button (click)="cancel()" style="margin:auto">Fermer</button>
+    </mat-dialog-content>
+</ng-template>
+
+

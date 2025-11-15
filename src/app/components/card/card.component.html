@@ -1,0 +1,46 @@
+@if (show=='front') {
+<mat-card class="infinite-card {{getRarityClass()}}" (click)="animatePower()" [@battleCardAnimation]="pCard?.activationAnim">
+  <mat-card-header>
+    <div mat-card-avatar class="infinite-card-mana-cost">
+      {{card?.cost}} <i class="fas fa-gem"></i>
+    </div>
+    <mat-card-title>{{card?.name}}</mat-card-title>
+  </mat-card-header>
+  <mat-card-content class="infinite-card-content" style="background-image: url({{card?.imageUrl}});">
+    <mat-grid-list cols="2" rowHeight="fit" style="height: 100%;">
+      <mat-grid-tile><div class="powers"><table style="font-size: 2em; font-size: 2em; width: fit-content; text-shadow: 2px 2px 2px black;">
+      <tr *ngFor="let cp of card?.cardPowers; let i = index" >
+        <td><img [@powerAnimation] = "powerStates[cp.power.id]"
+          [src]="serverUrl+'data-images/' + cp?.power?.iconURL" 
+          class="icon"  
+          [ngClass]="cp?.power?.name?.toLowerCase()"/>
+          </td>
+        <td *ngIf="cp.value>0">{{cp.value}}</td>
+      </tr>
+      <tr *ngIf="health()!=0">
+        <td><i class="fas fa-fist-raised"></i></td>
+        <td>{{attack()}}</td>
+      </tr>
+      <tr *ngIf="health()!=0">
+        <td><i class="fas fa-shield-alt"></i></td>
+        <td >{{health()}}</td>
+      </tr>
+    </table></div></mat-grid-tile>
+    <mat-grid-tile><div class="statuses"><table style="font-size: 2em; font-size: 2em; width: fit-content; text-shadow: 2px 2px 2px black;" *ngIf="pCard">
+      <tr *ngFor="let pcs of pCard?.statuses; let i = index" >
+        <td *ngIf="pcs.value>0 && pcs.status != null">{{pcs.value}}</td>
+        <td *ngIf="pcs.status != null"><img [@powerAnimation] = "statusStates[pcs.status.id]"
+          [src]="serverUrl+'data-images/' + pcs?.status?.iconURL" 
+          class="icon" [ngClass]="pcs?.status?.name?.toLowerCase()"/>
+          </td>
+      </tr>
+    </table></div></mat-grid-tile>
+    </mat-grid-list>
+  </mat-card-content>
+</mat-card>
+}
+
+@if (show=='back') {
+<mat-card class="infinite-card" style="background-image: url({{beautifulBackUrl}});">
+</mat-card>
+}

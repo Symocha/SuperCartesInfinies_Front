@@ -1,0 +1,12 @@
+.cardlist {
+    background-color: rgba(13, 196, 196, 0);
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 10px;
+}
+
+.card {
+    display: block;
+    margin: 10px;
+}
